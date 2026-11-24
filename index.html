@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Rock Paper Scissors against the computer!">
+    <title>RPS Arena | Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                
+                <div>
+                    <h1>RPS ARENA</h1>
+                    <p>Rock Paper Scissors</p>
+                  
+                </div>
+            </div>
+
+            <div class="mode-badge">
+                <span class="live-dot"></span>
+                BEST OF 5
+    
+            </div>
+        </header>
+
+        <!-- Introduction -->
+        <section class="intro">
+            <p class="eyebrow">THE ULTIMATE SHOWDOWN</p>
+            <h2>Choose Your <span>Weapon.</span></h2>
+            <p class="intro-text">
+                Can you defeat the computer? First to 3 points wins!
+             
+            </p>
+        </section>
+
+        <!-- Scoreboard -->
+        <section class="scoreboard">
+
+            <div class="score-card player-card">
+                <div class="avatar">👤</div>
+                <p>YOU</p>
+                <h3 id="player-score">0</h3>
+                <span class="score-label">PLAYER</span>
+            </div>
+
+            <div class="versus">
+                <span>VS</span>
+                <p id="round-number">ROUND 1 / 5</p>
+            </div>
+
+            <div class="score-card computer-card">
+                <div class="avatar">🤖</div>
+                <p>COMPUTER</p>
+                <h3 id="computer-score">0</h3>
+                <span class="score-label">OPPONENT</span>
+            </div>
+
+        </section>
+
+        <!-- Turn Information -->
+        <section class="turn-section">
+            <span class="turn-indicator"></span>
+            <p id="turn-message">Press Start Game to begin.</p>
+        </section>
+
+        <!-- Choices -->
+        <section class="choices-section">
+
+            <h3>MAKE YOUR MOVE</h3>
+
+            <div class="choices">
+
+                <button class="choice-btn" data-choice="rock" disabled aria-label="Choose Rock">
+                    <span class="choice-emoji">✊</span>
+                    <span>ROCK</span>
+                </button>
+
+                <button class="choice-btn" data-choice="paper" disabled aria-label="Choose Paper">
+                    <span class="choice-emoji">✋</span>
+                    <span>PAPER</span>
+                </button>
+
+                <button class="choice-btn" data-choice="scissors" disabled aria-label="Choose Scissors">
+                    <span class="choice-emoji">✌️</span>
+                    <span>SCISSORS</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Battle Result -->
+        <section class="battle-section">
+
+            <div class="battle-card">
+                <p>YOUR CHOICE</p>
+                <div id="player-choice" class="battle-emoji">❔</div>
+                <span id="player-choice-name">Waiting...</span>
+            </div>
+
+            <div class="battle-vs">VS</div>
+
+            <div class="battle-card">
+                <p>COMPUTER'S CHOICE</p>
+                <div id="computer-choice" class="battle-emoji">❔</div>
+                <span id="computer-choice-name">Waiting...</span>
+            </div>
+
+        </section>
+
+        <!-- Result -->
+        <section class="result-section" aria-live="polite">
+            <h3 id="result-title">READY TO PLAY?</h3>
+            <p id="result-message">Start the game and make your first move!</p>
+        </section>
+
+        <!-- Leaderboard -->
+        <section class="leaderboard-section">
+            <div class="leaderboard-header">
+                <div>
+                    <p class="eyebrow">HALL OF FAME</p>
+                    <h3>🏆 Leaderboard</h3>
+                </div>
+                <button id="clear-leaderboard-btn" class="clear-btn" type="button">
+                    Clear
+                </button>
+            </div>
+
+            <ol id="leaderboard-list" class="leaderboard-list">
+                <li class="empty-leaderboard">No scores yet. Be the first!</li>
+            </ol>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls">
+            <button id="start-btn" class="start-btn" type="button">
+                ▶ Start Game
+            </button>
+
+            <button id="restart-btn" class="restart-btn" type="button">
+                ↻ Restart Match
+            </button>
+        </section>
+
+        <footer>
+            <p>Made with ❤️ | RPS ARENA</p>
+        </footer>
+
+    </main>
+
+    <!-- Winner Modal -->
+    <div id="winner-modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div id="winner-icon" class="winner-icon">🏆</div>
+
+            <p class="modal-eyebrow">MATCH COMPLETED</p>
+
+            <h2 id="winner-title">YOU WIN!</h2>
+
+            <p id="winner-description">
+                Congratulations! You defeated the computer.
+            </p>
+
+            <div class="final-score">
+                <div>
+                    <span>YOU</span>
+                    <h3 id="final-player-score">0</h3>
+                </div>
+
+                <span class="final-vs">:</span>
+
+                <div>
+                    <span>COMPUTER</span>
+                    <h3 id="final-computer-score">0</h3>
+                </div>
+            </div>
+
+            <button id="play-again-btn" class="play-again-btn" type="button">
+                Play Again ↗
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
